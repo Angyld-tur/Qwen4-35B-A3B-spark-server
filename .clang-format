@@ -1,0 +1,16 @@
+BasedOnStyle: Google
+ColumnLimit: 150
+AllowShortFunctionsOnASingleLine: All
+AllowShortLambdasOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+AllowShortLoopsOnASingleLine: true
+AllowShortBlocksOnASingleLine: Always
+AllowShortCaseLabelsOnASingleLine: true
+SortIncludes: Never
+AlignTrailingComments: false
+SpacesBeforeTrailingComments: 2
+ReflowComments: false
+IndentPPDirectives: None
+SpaceAfterTemplateKeyword: true
+DerivePointerAlignment: false
+PointerAlignment: Left

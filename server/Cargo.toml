@@ -1,0 +1,29 @@
+[package]
+name = "qwen4-spark"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "OpenAI-compatible inference server for Qwen4-35B-A3B on the NVIDIA DGX Spark"
+publish = false
+
+[dependencies]
+axum = { version = "0.8", features = ["http1", "tokio"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "sync", "signal", "time"] }
+tokio-stream = "0.1"
+futures-util = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+toml = "0.9"
+minijinja = { version = "2", features = ["preserve_order", "loop_controls", "builtins", "adjacent_loop_items", "macros"] }
+minijinja-contrib = { version = "2", features = ["pycompat"] }
+tokenizers = { version = "0.22", default-features = false, features = ["onig"] }
+sha2 = "0.10"
+regex-automata = { version = "0.4", default-features = false, features = ["std", "syntax", "unicode", "dfa-build", "dfa-search"] }
+regex-syntax = "0.8"
+getrandom = "0.3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+panic = "abort"

@@ -1,0 +1,33 @@
+# Relative paths start at the directory the server is started in (start.sh: this one).
+listen = "127.0.0.1:7200"       # several addresses are separated by commas
+users = "users.toml"            # created by `./start.sh user add NAME`; holds only hashes of the keys
+allow_anonymous = false         # true: requests without a key are served
+metrics_public = false          # true: /metrics without a key
+
+[model]
+name = "qwen4-35b-a3b"
+aliases = []                    # further names the model answers to
+path = "models/qwen4-35b-a3b"
+
+# memory
+kv_gb = 9                       # keys and values of the attention layers: 3.1 MB per 256 tokens, 9 GB hold 740,000 tokens
+snapshot_gb = 6                 # states of the recurrent layers that later requests can continue from
+
+# scheduling
+max_batch = 8                   # requests that run at the same time, the others wait
+chunk = 4096                    # prompt tokens per step while nothing is generating
+chunk_busy = 2048               # prompt tokens per step while other requests generate
+small_prompt = 1024             # prompts up to this length go first, in steps of their own
+decode_share = 0.5              # time for generating after each large prompt step, relative to the duration of that step
+
+# drafts (speculative decoding)
+max_draft = 15                  # tokens per step and request, at most 15; 0 turns drafts off
+draft_p = 0                     # 0: measured step times decide how many drafts are worth it; else stop below this probability
+ngram = true                    # also draft by looking up repeated text
+
+# used when a request does not say otherwise
+enable_thinking = true
+[model.defaults]
+temperature = 1.0
+top_p = 0.95
+top_k = 20

@@ -1,0 +1,6 @@
+/build/
+/server/target/
+/models/
+/users.toml
+*.safetensors
+__pycache__/
